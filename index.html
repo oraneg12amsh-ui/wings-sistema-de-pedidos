@@ -1,0 +1,588 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1561.61">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #569cd6; -webkit-text-stroke: #569cd6; background-color: #1e1f20}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #569cd6; -webkit-text-stroke: #569cd6; background-color: #1e1f20; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 14.0px 'Apple Color Emoji'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="es"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Sistema de Pedidos&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS CDN --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tailwind.config = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>theme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>extend: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>fontFamily: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>sans: ['Inter', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;body class="bg-gray-100 font-sans p-4 md:p-8"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Encabezado --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;header class="text-center mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-4xl font-bold text-gray-800"&gt;Nuestro Menú&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-gray-600 mt-2"&gt;Selecciona tus productos y completa tu pedido&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Sección de Productos --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-2xl font-semibold text-gray-800 mb-6"&gt;Productos Disponibles&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Los productos se renderizarán aquí dinámicamente --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Sección del Carrito de Compras --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl shadow-lg p-6 h-fit sticky top-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-2xl font-semibold text-gray-800 mb-6 flex justify-between items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Tu Carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="clear-cart-button" class="text-sm text-red-500 hover:text-red-700 transition-colors duration-200 hidden"&gt;Vaciar Carrito&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="cart-list" class="space-y-4 mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Los ítems del carrito se renderizarán aquí --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p id="empty-cart-message" class="text-gray-500 text-center"&gt;El carrito está vacío.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="border-t pt-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center text-xl font-bold text-gray-800"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Subtotal:&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span id="cart-subtotal"&gt;$0.00&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center text-gray-600 mt-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Costo de envío:&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span id="shipping-cost"&gt;¡GRATIS!&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center text-2xl font-bold text-gray-800 mt-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Total:&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span id="cart-total"&gt;$0.00&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="checkout-button" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg mt-6 hover:bg-blue-700 transition-colors duration-300 shadow-md disabled:bg-blue-400" disabled&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Finalizar Pedido</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Modal para seleccionar sabores --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="flavor-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl shadow-2xl w-full max-w-lg p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 id="flavor-modal-title" class="text-xl font-bold text-gray-800"&gt;&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="close-flavor-modal-button" class="text-gray-400 hover:text-gray-600 transition-colors duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p id="flavor-modal-subtitle" class="text-gray-600 mb-6"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="flavor-options" class="grid grid-cols-2 gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Los botones de sabores se renderizarán aquí --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="confirm-flavors-button" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg mt-6 hover:bg-green-700 transition-colors duration-300 shadow-md disabled:bg-green-400" disabled&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Confirmar Sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Modal del Formulario de Pedido --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="order-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl shadow-2xl w-full max-w-xl p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-2xl font-bold text-gray-800"&gt;Realiza tu Pedido&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="close-modal-button" class="text-gray-400 hover:text-gray-600 transition-colors duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;form id="order-form" class="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label for="name" class="block text-gray-700 font-semibold mb-1"&gt;Nombre del Cliente&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="name" name="name" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label for="address" class="block text-gray-700 font-semibold mb-1"&gt;Dirección de Entrega&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="address" name="address" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label for="details" class="block text-gray-700 font-semibold mb-1"&gt;Características del Domicilio&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="details" name="details" placeholder="Ej: depto 3, puerta azul" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label for="payment" class="block text-gray-700 font-semibold mb-1"&gt;Paga con:&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;select id="payment" name="payment" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="Efectivo"&gt;Efectivo&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="Tarjeta"&gt;Tarjeta&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="Transferencia"&gt;Transferencia&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="Con Cambio"&gt;Con Cambio&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;option value="Otro"&gt;Otro&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="amount-field-container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label for="amount" class="block text-gray-700 font-semibold mb-1"&gt;Agrega el monto a pagar&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="amount" name="amount" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="cambio-field" class="mt-2 text-right hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg font-bold text-gray-800"&gt;Cambio: &lt;span id="cambio-total"&gt;$0.00&lt;/span&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-600 text-sm"&gt;2452070033&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button type="submit" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors duration-300 shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>Enviar por WhatsApp</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Modal de Confirmación --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="confirmation-modal"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-8 text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500 mx-auto mb-4" fill="none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;path stroke-linecap="round" stroke-linejoin="round"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-2xl font-bold text-gray-800 mb-2"&gt;¡Pedido Recibido!&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 mb-6"&gt;Pronto nos pondremos en contacto contigo.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="close-confirmation-button" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Cerrar</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Definición de los sabores disponibles</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const flavors = ['Habanero', 'Valentina', 'Limón con Tajín', 'BBQ', 'Búfalo', 'Naturales', 'Ranch'];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Definición de los umbrales y costos</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const shippingThreshold = 100; // El costo de envío se aplica si el subtotal es &lt;= a esta cantidad</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const shippingCostValue = 15.00; // Valor del costo de envío</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Array de productos disponibles con sus propiedades, incluyendo si requieren selección de sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const products = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 1, name: 'Paquete Personal (8 pzs)', price: 85.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: true, maxFlavors: 2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 2, name: 'Paquete Dúo (14 pzs)', price: 135.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h-1a4 4 0 01-4-4V7a4 4 0 014-4h1a4 4 0 014 4v9a4 4 0 01-4 4zM7 20H6a4 4 0 01-4-4V7a4 4 0 014-4h1a4 4 0 014 4v9a4 4 0 01-4 4z" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: true, maxFlavors: 2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 3, name: 'Paquete Amigos (25 pzs)', price: 235.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: true, maxFlavors: 2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 4, name: 'Paquete Familiar (35 pzs)', price: 275.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: true, maxFlavors: 2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 5, name: '1 kg (18 pzs)', price: 190.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10m-8-4h16" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: true, maxFlavors: 7 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 6, name: '1/2 kg (10 pzs)', price: 95.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10m-8-4h16" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: true, maxFlavors: 7 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 7, name: 'Orden (6 pzs)', price: 65.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10m-8-4h16" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 8, name: 'Orden Kids (4 pzs)', price: 35.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10m-8-4h16" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 9, name: 'Orden de Papas Fritas', price: 45.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0 0l3-3m-3 3l-3-3M6 13V3m0 10L3 10m3 3l3-3M18 13V3m0 10l3-3m-3 3l-3-3" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 10, name: 'Aderezo Ranch', price: 20.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9a2 2 0 114 0c0 1.223-.62 2-1.5 2.5a1.5 1.5 0 00-.5 2.5v1m.5-4h.5a.5.5 0 01.5.5v1a.5.5 0 01-.5.5h-.5a.5.5 0 01-.5-.5v-1a.5.5 0 01.5-.5z" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 11, name: 'Coca-Cola 600 ml', price: 30.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22a7 7 0 007-7h-2a5 5 0 01-5 5v-2a3 3 0 00-3-3v-2a1 1 0 011-1h1V8h-2c-1.105 0-2 .895-2 2v2a3 3 0 003 3v2a5 5 0 015-5h2a7 7 0 00-7-7" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ id: 12, name: 'Manzanita 600 ml', price: 30.00, icon: `&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8m-4-4v8m5 8a9 9 0 11-18 0 9 9 0 0118 0z" /&gt;&lt;/svg&gt;`, requiresFlavorSelection: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Estado del carrito de compras</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let cart = [];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Referencias a elementos del DOM</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const productList = document.getElementById('product-list');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cartList = document.getElementById('cart-list');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cartSubtotalSpan = document.getElementById('cart-subtotal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const shippingCostSpan = document.getElementById('shipping-cost');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cartTotalSpan = document.getElementById('cart-total');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const emptyCartMessage = document.getElementById('empty-cart-message');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const checkoutButton = document.getElementById('checkout-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const orderModal = document.getElementById('order-modal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const closeButton = document.getElementById('close-modal-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const orderForm = document.getElementById('order-form');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const confirmationModal = document.getElementById('confirmation-modal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const closeConfirmationButton = document.getElementById('close-confirmation-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const flavorModal = document.getElementById('flavor-modal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const closeFlavorModalButton = document.getElementById('close-flavor-modal-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const flavorModalTitle = document.getElementById('flavor-modal-title');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const flavorModalSubtitle = document.getElementById('flavor-modal-subtitle');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const flavorOptions = document.getElementById('flavor-options');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const confirmFlavorsButton = document.getElementById('confirm-flavors-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const paymentSelect = document.getElementById('payment');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const amountInput = document.getElementById('amount');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cambioField = document.getElementById('cambio-field');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cambioTotalSpan = document.getElementById('cambio-total');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const clearCartButton = document.getElementById('clear-cart-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const amountFieldContainer = document.getElementById('amount-field-container');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Variables para la selección de sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let selectedFlavors = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentProduct = null;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para renderizar la lista de productos</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function renderProducts() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>productList.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>products.forEach(product =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const productCard = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Estilo del card con gradiente y esquinas redondeadas</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>productCard.className = 'bg-gradient-to-br from-orange-400 to-orange-600 text-white rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center transform transition-transform duration-200 hover:scale-105 hover:shadow-2xl cursor-pointer';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>productCard.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>${product.icon}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-1"&gt;${product.name}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg font-semibold"&gt;$${product.price.toFixed(2)}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button data-id="${product.id}" data-requires-flavor="${product.requiresFlavorSelection}" class="add-to-cart-btn mt-auto bg-white text-orange-600 font-bold py-2 px-6 rounded-xl hover:bg-gray-100 transition-colors duration-300 shadow-md text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Añadir</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>productList.appendChild(productCard);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para renderizar el carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function renderCart() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cartList.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (cart.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emptyCartMessage.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>checkoutButton.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clearCartButton.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emptyCartMessage.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>checkoutButton.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clearCartButton.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cart.forEach((item, index) =&gt; { // Agregué el índice para identificar el elemento</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const cartItem = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>cartItem.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// Mostrar los sabores seleccionados si existen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>let flavorsText = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (item.flavors &amp;&amp; item.flavors.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>flavorsText = `&lt;p class="text-xs text-gray-500 mt-1"&gt;Sabores: ${item.flavors.join(', ')}&lt;/p&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>cartItem.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="font-bold text-gray-800"&gt;${item.quantity}x&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="ml-3 text-gray-700"&gt;${item.name}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>${flavorsText}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="text-blue-600 font-semibold"&gt;$${(item.price * item.quantity).toFixed(2)}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center ml-4 space-x-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;button data-index="${index}" class="remove-from-cart-btn text-red-500 hover:text-red-700 transition-colors duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.013 21H7.987a2 2 0 01-1.92-1.858L5 7m5 4v6m4-6v6m1-9V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>cartList.appendChild(cartItem);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCartTotal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para actualizar el total del carrito y el costo de envío</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateCartTotal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const subtotal = cart.reduce((sum, item) =&gt; sum + (item.price * item.quantity), 0);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let shippingCost = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (subtotal &gt; 0 &amp;&amp; subtotal &lt;= shippingThreshold) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCost = shippingCostValue;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.textContent = `$${shippingCost.toFixed(2)}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.classList.remove('text-gray-600', 'text-green-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.classList.add('text-red-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (subtotal &gt; shippingThreshold) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCost = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.textContent = '¡GRATIS!';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.classList.remove('text-red-500', 'text-gray-600');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.classList.add('text-green-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                 </span>shippingCost = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.textContent = '¡GRATIS!';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.classList.remove('text-red-500', 'text-green-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCostSpan.classList.add('text-gray-600');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const total = subtotal + shippingCost;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cartSubtotalSpan.textContent = `$${subtotal.toFixed(2)}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cartTotalSpan.textContent = `$${total.toFixed(2)}`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Actualizar el cálculo del cambio si el modal está visible</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!orderModal.classList.contains('hidden')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>updateCambio();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para añadir un producto al carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function addToCart(product, flavors = []) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const existingItem = cart.find(item =&gt; item.id === product.id &amp;&amp; JSON.stringify(item.flavors) === JSON.stringify(flavors));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (existingItem) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>existingItem.quantity += 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cart.push({ ...product, quantity: 1, flavors: flavors });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderCart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para eliminar un producto del carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function removeFromCart(productIndex) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cart.splice(productIndex, 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderCart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para vaciar el carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function clearCart() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cart = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderCart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para renderizar el modal de sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function renderFlavorModal(product) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentProduct = product;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>selectedFlavors = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavorModalTitle.textContent = `Elige tus Sabores (${product.name})`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavorModalSubtitle.textContent = `Puedes elegir hasta ${product.maxFlavors} sabores.`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavorOptions.innerHTML = '';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavors.forEach(flavor =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const flavorButton = document.createElement('button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>flavorButton.type = 'button';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>flavorButton.className = 'flavor-button bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-full transition-colors duration-200 hover:bg-gray-300';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>flavorButton.textContent = flavor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>flavorButton.dataset.flavor = flavor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>flavorOptions.appendChild(flavorButton);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>confirmFlavorsButton.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavorModal.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para actualizar el cálculo del cambio</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateCambio() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const amount = parseFloat(amountInput.value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const total = parseFloat(cartTotalSpan.textContent.replace('$', ''));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (paymentSelect.value === 'Con Cambio' &amp;&amp; !isNaN(amount) &amp;&amp; amount &gt;= total) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const cambio = amount - total;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cambioTotalSpan.textContent = `$${cambio.toFixed(2)}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cambioField.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cambioField.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cambioTotalSpan.textContent = `$0.00`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Event listeners</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Manejar clics para añadir al carrito o abrir el modal de sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.target.matches('.add-to-cart-btn')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const productId = parseInt(e.target.dataset.id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const requiresFlavorSelection = e.target.dataset.requiresFlavor === 'true';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const product = products.find(p =&gt; p.id === productId);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (requiresFlavorSelection) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>renderFlavorModal(product);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>addToCart(product);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Manejar clics para eliminar el producto con el bote de basura</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const removeBtn = e.target.closest('.remove-from-cart-btn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (removeBtn) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const productIndex = parseInt(removeBtn.dataset.index);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>removeFromCart(productIndex);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Manejar clics en los botones de sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.target.matches('.flavor-button')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>e.target.classList.toggle('bg-orange-500');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>e.target.classList.toggle('text-white');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>e.target.classList.toggle('bg-gray-200');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>e.target.classList.toggle('text-gray-700');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const flavor = e.target.dataset.flavor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (selectedFlavors.includes(flavor)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>selectedFlavors = selectedFlavors.filter(f =&gt; f !== flavor);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (selectedFlavors.length &lt; currentProduct.maxFlavors) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>selectedFlavors.push(flavor);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Deshabilitar/habilitar botones según el límite</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (selectedFlavors.length &gt;= currentProduct.maxFlavors) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.flavor-button:not(.bg-orange-500)').forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>btn.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.flavor-button').forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Habilitar/deshabilitar el botón de confirmar sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>confirmFlavorsButton.disabled = selectedFlavors.length === 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Evento de cambio para el campo de pago</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>paymentSelect.addEventListener('change', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.target.value === 'Con Cambio') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>amountFieldContainer.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>amountFieldContainer.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCambio();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Evento para el cálculo del cambio al escribir en el campo</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>amountInput.addEventListener('input', updateCambio);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Mostrar modal de pedido</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>checkoutButton.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCambio(); // Asegurarse de que el cálculo esté al día al abrir el modal</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>orderModal.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Cerrar modal de sabores</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>closeFlavorModalButton.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavorModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Confirmar sabores y añadir al carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>confirmFlavorsButton.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>addToCart(currentProduct, selectedFlavors);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flavorModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Cerrar modal de pedido</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>closeButton.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>orderModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Cerrar modal de confirmación</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>closeConfirmationButton.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>confirmationModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>orderModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Limpiar el carrito y el formulario después de confirmar</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cart = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>orderForm.reset();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderCart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Vaciar carrito</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>clearCartButton.addEventListener('click', clearCart);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Función para generar y enviar el pedido a WhatsApp</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function sendOrderToWhatsApp(orderDetails) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Reemplaza '522452070033' con tu número de teléfono de WhatsApp (incluyendo código de país)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const phoneNumber = '522452070033';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let message = `¡Hola! </span><span class="s2">👋</span><span class="s1"> Tengo un nuevo pedido:\n\n`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Agregar los detalles del cliente</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `*Cliente*: ${orderDetails.customer.name}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `*Teléfono*: ${orderDetails.customer.phone}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `*Dirección*: ${orderDetails.customer.address}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (orderDetails.customer.details) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>message += `*Características*: ${orderDetails.customer.details}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `\n*Forma de pago*: ${orderDetails.customer.payment}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (orderDetails.customer.amount) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                 </span>message += ` (paga con: $${parseFloat(orderDetails.customer.amount).toFixed(2)})`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (orderDetails.cambio &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                 </span>message += `\n*Cambio*: $${orderDetails.cambio.toFixed(2)}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `\n`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Agregar los detalles del pedido</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `*Productos*:\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>orderDetails.items.forEach(item =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>message += `- ${item.quantity}x ${item.name}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (item.flavors &amp;&amp; item.flavors.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>message += ` (Sabores: ${item.flavors.join(', ')})`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>message += ` ($${item.price.toFixed(2)} c/u)\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Agregar el total</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `\n*Subtotal*: $${orderDetails.subtotal.toFixed(2)}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `*Costo de envío*: ${orderDetails.shippingCost &gt; 0 ? '$' + orderDetails.shippingCost.toFixed(2) : '¡GRATIS!'}\n`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>message += `*Total*: $${orderDetails.total.toFixed(2)}\n`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Codificar el mensaje para la URL de WhatsApp</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const encodedMessage = encodeURIComponent(message);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Abrir el enlace en una nueva ventana</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>window.open(whatsappUrl, '_blank');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Manejar el envío del formulario de pedido</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>orderForm.addEventListener('submit', async (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Obtener los datos del formulario de forma segura</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const customerData = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>name: document.getElementById('name')?.value || '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>address: document.getElementById('address')?.value || '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>phone: document.getElementById('phone')?.value || '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>details: document.getElementById('details')?.value || '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>payment: document.getElementById('payment')?.value || '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>amount: document.getElementById('amount')?.value || '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const subtotal = cart.reduce((sum, item) =&gt; sum + (item.price * item.quantity), 0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let shippingCost = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (subtotal &gt; 0 &amp;&amp; subtotal &lt;= shippingThreshold) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCost = shippingCostValue;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const total = subtotal + shippingCost;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const amount = parseFloat(customerData.amount);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cambio = customerData.payment === 'Con Cambio' &amp;&amp; !isNaN(amount) &amp;&amp; amount &gt;= total ? amount - total : 0;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const orderDetails = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>customer: customerData,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>items: cart,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>subtotal: subtotal,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>shippingCost: shippingCost,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>total: total,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>cambio: cambio,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Enviar el pedido a WhatsApp</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>sendOrderToWhatsApp(orderDetails);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Ocultar el modal del formulario y mostrar el de confirmación</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>orderModal.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>confirmationModal.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Iniciar la aplicación</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderProducts();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderCart();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
